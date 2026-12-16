@@ -1,0 +1,24 @@
+class TimeMap:
+
+    def __init__(self):
+        self.table = {}
+
+    def set(self, key: str, value: str, timestamp: int) -> None:
+        self.table.setdefault(key, []).append((value, timestamp))
+
+    def get(self, key: str, timestamp: int) -> str:
+        arr = self.table.get(key, [])
+        result = "" 
+
+        l, r = 0, len(arr) - 1
+        while l <= r:
+            mid = (l + r) // 2
+            if arr[mid][1] == timestamp:
+                return arr[mid][0]
+            elif arr[mid][1] > timestamp:
+                r = mid - 1
+            else:
+                result = arr[mid][0] 
+                l = mid + 1
+
+        return result  
